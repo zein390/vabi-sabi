@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Кафе «Ваби Саби» — онлайн-заказ, Малые Дербеты</title>
+<title>Кафе «Ваби Саби» — онлайн-заказ, Малые Дербеты</title><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="favicon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Кафе в Малых Дербетах. Закажите онлайн, бесплатная доставка от 500 ₽.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@500;700&display=swap&subset=cyrillic');
@@ -66,8 +66,8 @@ footer iframe{width:100%;height:100%;min-height:320px;border:0;border-radius:var
 .ttoast.show{animation:dropIn .5s cubic-bezier(.22,.8,.3,1) both}
 @keyframes fadeIn{from{opacity:0}}@keyframes slideUp{from{transform:translateY(100%)}}@keyframes dropIn{from{opacity:0;transform:translate(-50%,-30px)}}
 @keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(18deg)}40%{transform:rotate(-16deg)}60%{transform:rotate(10deg)}80%{transform:rotate(-6deg)}}
-</style></head><body>
-<header><div class="wrap"><b>Ваби Саби</b><nav><a href="#menu">Меню</a><a href="#status">Мой заказ</a><a href="#banquet">Банкеты</a><a href="#contacts">Контакты</a></nav><a class="btn sm" href="tel:+79371955733">Позвонить</a></div></header>
+header b{display:inline-flex;align-items:center;gap:10px}header b img{width:36px;height:36px;border-radius:50%;transition:transform .6s cubic-bezier(.22,.8,.3,1)}header b:hover img{transform:rotate(360deg)}</style></head><body>
+<header><div class="wrap"><b><img src="logo.png" alt="" width="36" height="36">Ваби Саби</b><nav><a href="#menu">Меню</a><a href="#status">Мой заказ</a><a href="#banquet">Банкеты</a><a href="#contacts">Контакты</a></nav><a class="btn sm" href="tel:+79371955733">Позвонить</a></div></header>
 <div class="hero"><div class="big">🍜</div><div class="wrap"><h1>Вкусно.<br>Быстро.<br>К вам домой.</h1><p>Кафе «Ваби Саби» в Малых Дербетах. Калмыцкая кухня, пицца, роллы и многое другое. Выбирайте блюда, оформляйте заказ за минуту — без звонков.</p>
 <div class="chips"><span>🥘 Калмыцкая кухня</span><span>🚚 Бесплатно от 500 ₽</span><span>🕙 Ежедневно 10:00–22:00</span><span>🎉 Банкеты и праздники</span></div><a class="btn" href="#menu">Выбрать блюда</a></div></div>
 <section id="kitchen"><div class="wrap"><h2>Что можно заказать</h2><div class="tri">
@@ -127,7 +127,7 @@ $('bF').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
 const{error}=await sb.from('banquets').insert({event_type:f.get('t'),name:f.get('n'),phone:f.get('p'),event_date:f.get('d'),guests:+f.get('g'),wishes:f.get('w')});
 error?note($('bR'),'Не получилось отправить. Позвоните нам: +7 937 195-57-33',1):(e.target.reset(),note($('bR'),'Заявка отправлена! Мы перезвоним.'))};
 
-const TG_BOT="VabiSabizakazi_bot"; // имя вашего бота из @BotFather, без @ (например wabisabi_order_bot)
+const TG_BOT="ВАШ_БОТ"; // имя вашего бота из @BotFather, без @ (например wabisabi_order_bot)
 let AC;const ring=()=>{try{AC=AC||new AudioContext();AC.resume();[880,1318].forEach((f,i)=>{const t=AC.currentTime+i*.18,o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.7);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.8)})}catch{}};
 function toastT(t){const e=$('tt');e.textContent=t;e.hidden=false;e.classList.remove('show');void e.offsetWidth;e.classList.add('show');ring();clearTimeout(toastT.h);toastT.h=setTimeout(()=>e.hidden=true,8000)}
 function openSheet(n,ph){const has=!TG_BOT.includes('ВАШ');$('okT').textContent='Заказ № '+n+' принят!';$('okB').hidden=$('okW').hidden=!has;

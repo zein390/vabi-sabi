@@ -59,7 +59,7 @@ footer iframe{width:100%;height:100%;min-height:320px;border:0;border-radius:var
 .facade{margin-top:24px;height:200px;border-radius:24px;background:var(--i-facade) center/cover}
 
 .sheet{position:fixed;inset:0;z-index:100;background:rgba(8,28,20,.55);display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .3s both}
-.sheet[hidden],.ttoast[hidden]{display:none}
+[hidden]{display:none!important}
 .sh{background:#fff;width:min(560px,100%);min-height:50vh;border-radius:32px 32px 0 0;padding:28px 24px 30px;display:grid;gap:12px;align-content:start;text-align:center;animation:slideUp .45s cubic-bezier(.22,.8,.3,1) both}
 .sh .ic{font-size:54px;animation:ring 1.2s .3s both}.sh h2{font-size:26px;margin:0}.sh p{margin:0}.sh .warn{background:#fff3d6;border-radius:16px;padding:12px 14px;font-weight:600}
 .ttoast{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:110;background:var(--g);color:#fff;padding:14px 22px;border-radius:999px;font-weight:700;box-shadow:0 14px 40px rgba(0,0,0,.3);max-width:92vw;text-align:center}
@@ -127,7 +127,7 @@ $('bF').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
 const{error}=await sb.from('banquets').insert({event_type:f.get('t'),name:f.get('n'),phone:f.get('p'),event_date:f.get('d'),guests:+f.get('g'),wishes:f.get('w')});
 error?note($('bR'),'Не получилось отправить. Позвоните нам: +7 937 195-57-33',1):(e.target.reset(),note($('bR'),'Заявка отправлена! Мы перезвоним.'))};
 
-const TG_BOT="ВАШ_БОТ"; // имя вашего бота из @BotFather, без @ (например wabisabi_order_bot)
+const TG_BOT="VabiSabizakazi_bot"; 
 let AC;const ring=()=>{try{AC=AC||new AudioContext();AC.resume();[880,1318].forEach((f,i)=>{const t=AC.currentTime+i*.18,o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.7);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.8)})}catch{}};
 function toastT(t){const e=$('tt');e.textContent=t;e.hidden=false;e.classList.remove('show');void e.offsetWidth;e.classList.add('show');ring();clearTimeout(toastT.h);toastT.h=setTimeout(()=>e.hidden=true,8000)}
 function openSheet(n,ph){const has=!TG_BOT.includes('ВАШ');$('okT').textContent='Заказ № '+n+' принят!';$('okB').hidden=$('okW').hidden=!has;
